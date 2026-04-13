@@ -1,15 +1,27 @@
 <?php
-// Tampilkan error jika ada masalah syntax (Sangat berguna selama tahap development untuk proses debugging)
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
-// Memuat (require) file controller agar class MahasiswaController dapat dikenali dan digunakan
 require_once 'controllers/MahasiswaController.php';
 
-// Inisiasi objek Controller (Membuat instance dari class MahasiswaController)
 $controller = new MahasiswaController();
+$action = isset($_GET['action']) ? $_GET['action'] : '';
 
-// Panggil method index() yang ada di dalam Controller yang berfungsi untuk merender tampilan data utama
-$controller->index();
+switch ($action) {
+    case 'create':
+        $controller->create();
+        break;
+    case 'store':
+        $controller->store();
+        break;
+    case 'edit':
+        $controller->edit();
+        break;
+    case 'update':
+        $controller->update();
+        break;
+    case 'delete':
+        $controller->delete();
+        break;
+    default:
+        $controller->index();
+        break;
+}
 ?>
